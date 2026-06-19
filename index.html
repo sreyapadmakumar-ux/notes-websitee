@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NoteFlow - Smart Notes</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Caveat:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:wght@400;500;600;700&family=Lora:wght@400;500;600;700&family=Merriweather:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <span class="logo-icon">✦</span>
+                    <span class="logo-text">NoteFlow</span>
+                </div>
+                <button class="mobile-close" id="mobileClose">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M18 6 6 18"></path>
+                        <path d="m6 6 12 12"></path>
+                    </svg>
+                </button>
+            </div>
+            
+            <button class="new-note-btn" id="newNoteBtn">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 5v14"></path>
+                    <path d="M5 12h14"></path>
+                </svg>
+                <span>New Note</span>
+            </button>
+            
+            <div class="search-container">
+                <input type="text" id="searchInput" placeholder="Search notes..." class="search-input">
+                <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <path d="m21 21-4.3-4.3"></path>
+                </svg>
+            </div>
+            
+            <div class="categories-section">
+                <div class="section-title">
+                    <span>Categories</span>
+                </div>
+                <div id="categoryList" class="category-chips">
+                    <button class="chip active" data-category="all">
+                        <span class="chip-icon">📁</span>
+                        <span>All</span>
+                        <span class="chip-count" id="totalCount">0</span>
+                    </button>
+                </div>
+            </div>
+            
+            <div class="notes-section">
+                <div class="section-title">
+                    <span>Recent Notes</span>
+                    <select id="sortSelect" class="sort-select">
+                        <option value="recent">Recent</option>
+                        <option value="oldest">Oldest</option>
+                        <option value="title">A-Z</option>
+                    </select>
+                </div>
+                <div id="notesList" class="notes-list"></div>
+            </div>
+            
+            <div class="sidebar-footer">
+                <div class="stats">
+                    <div class="stat-item">
+                        <span class="stat-value" id="statTotal">0</span>
+                        <span class="stat-label">Notes</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-value" id="statPinned">0</span>
+                        <span class="stat-label">Pinned</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+        
+        <!-- Mobile Overlay -->
+        <div class="sidebar-overlay" id="sidebarOverlay"></div>
+        
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="main-header">
+                <button class="mobile-menu" id="mobileMenu">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="3" y1="12" x2="21" y2="12"></line>
+                        <line x1="3" y1="6" x2="21" y2="6"></line>
+                        <line x1="3" y1="18" x2="21" y2="18"></line>
+                    </svg>
+                </button>
+                <div class="header-title" id="headerTitle">All Notes</div>
+            </header>
+            
+            <!-- Empty State -->
+            <div id="emptyState" class="empty-state">
+                <div class="empty-illustration">
+                    <div class="empty-icon">📝</div>
+                </div>
+                <h2>No Note Selected</h2>
+                <p>Select a note from the sidebar or create a new one</p>
+                <button class="empty-btn" id="emptyNewBtn">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 5v14"></path>
+                        <path d="M5 12h14"></path>
+                    </svg>
+                    Create Your First Note
+                </button>
+            </div>
+            
+            <!-- Note Editor -->
+            <div id="noteEditor" class="note-editor hidden">
+                <div class="editor-toolbar">
+                    <div class="toolbar-left">
+                        <div class="color-picker">
+                            <button class="color-btn active" data-color="default" title="Default">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                                    <circle cx="12" cy="12" r="10"/>
+                                </svg>
+                            </button>
+                            <button class="color-btn" data-color="blue" title="Blue">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="#3b82f6">
+                                    <circle cx="12" cy="12" r="10"/>
+                                </svg>
+                            </button>
+                            <button class="color-btn" data-color="purple" title="Purple">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="#8b5cf6">
+                                    <circle cx="12" cy="12" r="10"/>
+                                </svg>
+                            </button>
+                            <button class="color-btn" data-color="green" title="Green">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="#10b981">
+                                    <circle cx="12" cy="12" r="10"/>
+                                </svg>
+                            </button>
+                            <button class="color-btn" data-color="orange" title="Orange">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="#f59e0b">
+                                    <circle cx="12" cy="12" r="10"/>
+                                </svg>
+                            </button>
+                            <button class="color-btn" data-color="pink" title="Pink">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="#ec4899">
+                                    <circle cx="12" cy="12" r="10"/>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="toolbar-right">
+                        <button id="pinNoteBtn" class="tool-btn" title="Pin note">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="12" y1="17" x2="12" y2="22"></line>
+                                <path d="M5 17h14v-1.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V6h1a2 2 0 0 0 0-4H8a2 2 0 0 0 0 4h1v4.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24Z"></path>
+                            </svg>
+                        </button>
+                        <button id="deleteNoteBtn" class="tool-btn delete" title="Delete note">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M3 6h18"></path>
+                                <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"></path>
+                                <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"></path>
+                            </svg>
+                        </button>
+                        <button id="saveNoteBtn" class="save-btn">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path>
+                                <polyline points="17 21 17 13 7 13 7 21"></polyline>
+                                <polyline points="7 3 7 8 15 8"></polyline>
+                            </svg>
+                            <span>Save</span>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Formatting Toolbar -->
+                <div class="formatting-toolbar" id="formattingToolbar">
+                    <div class="format-group">
+                        <button class="format-btn" data-command="bold" title="Bold (Ctrl+B)">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                                <path d="M6 4h8a4 4 0 0 1 4 4 4 4 0 0 1-4 4H6z"></path>
+                                <path d="M6 12h9a4 4 0 0 1 4 4 4 4 0 0 1-4 4H6z"></path>
+                            </svg>
+                        </button>
+                        <button class="format-btn" data-command="italic" title="Italic (Ctrl+I)">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="19" y1="4" x2="10" y2="4"></line>
+                                <line x1="14" y1="20" x2="5" y2="20"></line>
+                                <line x1="15" y1="4" x2="9" y2="20"></line>
+                            </svg>
+                        </button>
+                        <button class="format-btn" data-command="underline" title="Underline (Ctrl+U)">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M6 3v7a6 6 0 0 0 6 6 6 6 0 0 0 6-6V3"></path>
+                                <line x1="4" y1="21" x2="20" y2="21"></line>
+                            </svg>
+                        </button>
+                        <button class="format-btn" data-command="strikeThrough" title="Strikethrough">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M16 4H9a3 3 0 0 0-2.83 4"></path>
+                                <path d="M14 12a4 4 0 0 1 0 8H6"></path>
+                                <line x1="4" y1="12" x2="20" y2="12"></line>
+                            </svg>
+                        </button>
+                    </div>
+                    
+                    <div class="format-divider"></div>
+                    
+                    <div class="format-group">
+                        <button class="format-btn" data-command="insertUnorderedList" title="Bullet List">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="8" y1="6" x2="21" y2="6"></line>
+                                <line x1="8" y1="12" x2="21" y2="12"></line>
+                                <line x1="8" y1="18" x2="21" y2="18"></line>
+                                <circle cx="3" cy="6" r="1" fill="currentColor"></circle>
+                                <circle cx="3" cy="12" r="1" fill="currentColor"></circle>
+                                <circle cx="3" cy="18" r="1" fill="currentColor"></circle>
+                            </svg>
+                        </button>
+                        <button class="format-btn" data-command="insertOrderedList" title="Numbered List">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="10" y1="6" x2="21" y2="6"></line>
+                                <line x1="10" y1="12" x2="21" y2="12"></line>
+                                <line x1="10" y1="18" x2="21" y2="18"></line>
+                                <text x="3" y="8" font-size="8" fill="currentColor" font-family="Inter">1</text>
+                                <text x="3" y="14" font-size="8" fill="currentColor" font-family="Inter">2</text>
+                                <text x="3" y="20" font-size="8" fill="currentColor" font-family="Inter">3</text>
+                            </svg>
+                        </button>
+                    </div>
+                    
+                    <div class="format-divider"></div>
+                    
+                    <div class="format-group">
+                        <select class="font-select" id="fontFamily" title="Font Family">
+                            <option value="Caveat">Caveat</option>
+                            <option value="Inter">Inter</option>
+                            <option value="Lora">Lora</option>
+                            <option value="Merriweather">Merriweather</option>
+                            <option value="Playfair Display">Playfair</option>
+                            <option value="JetBrains Mono">Mono</option>
+                        </select>
+                        <select class="font-select" id="fontSize" title="Font Size">
+                            <option value="2">Small</option>
+                            <option value="3" selected>Normal</option>
+                            <option value="4">Medium</option>
+                            <option value="5">Large</option>
+                            <option value="6">X-Large</option>
+                        </select>
+                    </div>
+                    
+                    <div class="format-divider"></div>
+                    
+                    <div class="format-group">
+                        <button class="format-btn" data-command="justifyLeft" title="Align Left">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="3" y1="6" x2="21" y2="6"></line>
+                                <line x1="3" y1="12" x2="15" y2="12"></line>
+                                <line x1="3" y1="18" x2="18" y2="18"></line>
+                            </svg>
+                        </button>
+                        <button class="format-btn" data-command="justifyCenter" title="Align Center">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="3" y1="6" x2="21" y2="6"></line>
+                                <line x1="6" y1="12" x2="18" y2="12"></line>
+                                <line x1="4" y1="18" x2="20" y2="18"></line>
+                            </svg>
+                        </button>
+                        <button class="format-btn" data-command="justifyRight" title="Align Right">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="3" y1="6" x2="21" y2="6"></line>
+                                <line x1="9" y1="12" x2="21" y2="12"></line>
+                                <line x1="6" y1="18" x2="21" y2="18"></line>
+                            </svg>
+                        </button>
+                    </div>
+                    
+                    <div class="format-divider"></div>
+                    
+                    <div class="format-group">
+                        <button class="format-btn" id="clearFormat" title="Clear Formatting">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="m7 21-4.3-4.3c-1-1-1-2.5 0-3.4l9.6-9.6c1-1 2.5-1 3.4 0l5.6 5.6c1 1 1 2.5 0 3.4L13 21"></path>
+                                <path d="M22 21H7"></path>
+                                <path d="m5 11 9 9"></path>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="editor-content">
+                    <input type="text" id="noteTitle" class="title-input" placeholder="Note title...">
+                    <div class="category-tag-row">
+                        <select id="noteCategory" class="category-dropdown">
+                            <option value="General">📁 General</option>
+                            <option value="Work">💼 Work</option>
+                            <option value="Personal">👤 Personal</option>
+                            <option value="Ideas">💡 Ideas</option>
+                            <option value="Todo">✅ Todo</option>
+                            <option value="Study">📚 Study</option>
+                        </select>
+                        <div class="tags-container" id="tagsContainer">
+                            <input type="text" id="tagInput" class="tag-input" placeholder="Add tag +">
+                        </div>
+                    </div>
+                    <div id="noteContent" class="content-input" contenteditable="true" placeholder="Start writing your note..."></div>
+                </div>
+                
+                <div class="editor-footer">
+                    <span class="char-count" id="charCount">0 characters</span>
+                    <span class="last-saved" id="lastSaved"></span>
+                </div>
+            </div>
+            
+            <!-- Create Form -->
+            <div id="createForm" class="create-form hidden">
+                <div class="create-header">
+                    <h2>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 5v14"></path>
+                            <path d="M5 12h14"></path>
+                        </svg>
+                        Create New Note
+                    </h2>
+                    <div class="create-header-actions">
+                        <button id="saveCreateBtn" class="save-btn header-save-btn">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path>
+                                <polyline points="17 21 17 13 7 13 7 21"></polyline>
+                                <polyline points="7 3 7 8 15 8"></polyline>
+                            </svg>
+                            <span>Save</span>
+                        </button>
+                        <button id="cancelCreateBtn" class="cancel-btn">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M18 6 6 18"></path>
+                                <path d="m6 6 12 12"></path>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Formatting Toolbar for Create -->
+                <div class="formatting-toolbar" id="createFormattingToolbar">
+                    <div class="format-group">
+                        <button class="format-btn" data-command="bold" title="Bold (Ctrl+B)">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                                <path d="M6 4h8a4 4 0 0 1 4 4 4 4 0 0 1-4 4H6z"></path>
+                                <path d="M6 12h9a4 4 0 0 1 4 4 4 4 0 0 1-4 4H6z"></path>
+                            </svg>
+                        </button>
+                        <button class="format-btn" data-command="italic" title="Italic (Ctrl+I)">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="19" y1="4" x2="10" y2="4"></line>
+                                <line x1="14" y1="20" x2="5" y2="20"></line>
+                                <line x1="15" y1="4" x2="9" y2="20"></line>
+                            </svg>
+                        </button>
+                        <button class="format-btn" data-command="underline" title="Underline (Ctrl+U)">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M6 3v7a6 6 0 0 0 6 6 6 6 0 0 0 6-6V3"></path>
+                                <line x1="4" y1="21" x2="20" y2="21"></line>
+                            </svg>
+                        </button>
+                        <button class="format-btn" data-command="strikeThrough" title="Strikethrough">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M16 4H9a3 3 0 0 0-2.83 4"></path>
+                                <path d="M14 12a4 4 0 0 1 0 8H6"></path>
+                                <line x1="4" y1="12" x2="20" y2="12"></line>
+                            </svg>
+                        </button>
+                    </div>
+                    
+                    <div class="format-divider"></div>
+                    
+                    <div class="format-group">
+                        <button class="format-btn" data-command="insertUnorderedList" title="Bullet List">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="8" y1="6" x2="21" y2="6"></line>
+                                <line x1="8" y1="12" x2="21" y2="12"></line>
+                                <line x1="8" y1="18" x2="21" y2="18"></line>
+                                <circle cx="3" cy="6" r="1" fill="currentColor"></circle>
+                                <circle cx="3" cy="12" r="1" fill="currentColor"></circle>
+                                <circle cx="3" cy="18" r="1" fill="currentColor"></circle>
+                            </svg>
+                        </button>
+                        <button class="format-btn" data-command="insertOrderedList" title="Numbered List">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="10" y1="6" x2="21" y2="6"></line>
+                                <line x1="10" y1="12" x2="21" y2="12"></line>
+                                <line x1="10" y1="18" x2="21" y2="18"></line>
+                                <text x="3" y="8" font-size="8" fill="currentColor">1</text>
+                                <text x="3" y="14" font-size="8" fill="currentColor">2</text>
+                                <text x="3" y="20" font-size="8" fill="currentColor">3</text>
+                            </svg>
+                        </button>
+                    </div>
+                    
+                    <div class="format-divider"></div>
+                    
+                    <div class="format-group">
+                        <select class="font-select" id="createFontFamily" title="Font Family">
+                            <option value="Caveat">Caveat</option>
+                            <option value="Inter">Inter</option>
+                            <option value="Lora">Lora</option>
+                            <option value="Merriweather">Merriweather</option>
+                            <option value="Playfair Display">Playfair</option>
+                            <option value="JetBrains Mono">Mono</option>
+                        </select>
+                        <select class="font-select" id="createFontSize" title="Font Size">
+                            <option value="2">Small</option>
+                            <option value="3" selected>Normal</option>
+                            <option value="4">Medium</option>
+                            <option value="5">Large</option>
+                            <option value="6">X-Large</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="create-content">
+                    <input type="text" id="newTitle" class="title-input" placeholder="Note title...">
+                    <div class="category-tag-row">
+                        <select id="newCategory" class="category-dropdown">
+                            <option value="General">📁 General</option>
+                            <option value="Work">💼 Work</option>
+                            <option value="Personal">👤 Personal</option>
+                            <option value="Ideas">💡 Ideas</option>
+                            <option value="Todo">✅ Todo</option>
+                            <option value="Study">📚 Study</option>
+                        </select>
+                    </div>
+                    <div id="newContent" class="content-input" contenteditable="true" placeholder="Start writing your note..."></div>
+                </div>
+                
+                <div class="create-footer">
+                    <div class="char-count" id="newCharCount">0 characters</div>
+                    <button id="submitCreateBtn" class="create-btn">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 5v14"></path>
+                            <path d="M5 12h14"></path>
+                        </svg>
+                        <span>Create Note</span>
+                    </button>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <!-- Toast -->
+    <div id="toast" class="toast">
+        <span class="toast-icon">✓</span>
+        <span class="toast-message"></span>
+    </div>
+    
+    <!-- Delete Modal -->
+    <div id="deleteModal" class="modal hidden">
+        <div class="modal-overlay"></div>
+        <div class="modal-content">
+            <div class="modal-icon">🗑️</div>
+            <h3>Delete Note?</h3>
+            <p>This action cannot be undone.</p>
+            <div class="modal-actions">
+                <button id="cancelDeleteBtn" class="modal-btn cancel">Cancel</button>
+                <button id="confirmDeleteBtn" class="modal-btn delete">Delete</button>
+            </div>
+        </div>
+    </div>
+    
+    <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,76 @@
+{
+  "notes": [
+    {
+      "id": "1106eb8e-039a-46da-97c4-bd271b8b2edb",
+      "title": "Chemistry",
+      "content": "atoms and molecules",
+      "category": "General",
+      "tags": [],
+      "color": "default",
+      "pinned": false,
+      "createdAt": "2026-06-19T06:58:08.500Z",
+      "updatedAt": "2026-06-19T06:58:08.500Z"
+    },
+    {
+      "id": "welcome-1",
+      "title": "Welcome to NoteFlow!",
+      "content": "This is your new notes app. You can create, edit, and organize your notes here.\n\nFeatures:\n• Create and edit notes\n• Organize with categories\n• Pin important notes\n• Search through all notes\n• Color-code your notes",
+      "category": "General",
+      "tags": [
+        "welcome",
+        "tutorial"
+      ],
+      "color": "purple",
+      "pinned": true,
+      "createdAt": "2026-06-19T00:00:00.000Z",
+      "updatedAt": "2026-06-19T00:00:00.000Z"
+    },
+    {
+      "id": "93248c9f-6bb0-4d87-8911-781b171bde42",
+      "title": "character",
+      "content": "sreya",
+      "category": "Study",
+      "tags": [],
+      "color": "default",
+      "pinned": false,
+      "createdAt": "2026-06-19T06:49:01.859Z",
+      "updatedAt": "2026-06-19T06:49:16.571Z"
+    },
+    {
+      "id": "24436fa1-b8b3-43c5-9e06-f80eb7c3bbc9",
+      "title": "sreya",
+      "content": "she is good",
+      "category": "General",
+      "createdAt": "2026-06-19T06:43:01.491Z",
+      "updatedAt": "2026-06-19T06:43:42.784Z"
+    },
+    {
+      "id": "sample-work-1",
+      "title": "Project Ideas",
+      "content": "Ideas for upcoming projects:\n\n1. Portfolio Website\n2. Task Manager App\n3. Weather Dashboard\n4. Chat Application",
+      "category": "Work",
+      "tags": [
+        "ideas",
+        "projects"
+      ],
+      "color": "blue",
+      "pinned": false,
+      "createdAt": "2026-06-18T10:00:00.000Z",
+      "updatedAt": "2026-06-18T10:00:00.000Z"
+    },
+    {
+      "id": "sample-todo-1",
+      "title": "Today's Tasks",
+      "content": "• Complete the notes app\n• Push to GitHub\n• Deploy to server\n• Review documentation",
+      "category": "Todo",
+      "tags": [
+        "tasks",
+        "daily"
+      ],
+      "color": "green",
+      "pinned": false,
+      "createdAt": "2026-06-17T08:00:00.000Z",
+      "updatedAt": "2026-06-19T06:44:09.232Z"
+    }
+  ]
+}
